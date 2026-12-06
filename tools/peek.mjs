@@ -1,0 +1,16 @@
+import pkg from "/workspace/portfolio/tools/node_modules/playwright-core/index.js";
+const { chromium } = pkg;
+const base = process.argv[2] || "http://localhost:4530";
+const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
+p.on("pageerror", (e) => console.log("PAGEERR", e.message));
+await p.goto(base + "/"); await p.waitForTimeout(800); await p.screenshot({ path: "/tmp/cb-a.png" });
+await p.click("#vwFab");
+const say = async (m) => { await p.fill("#vwInput", m); await p.press("#vwInput", "Enter"); await p.waitForFunction(() => !document.querySelector("#vwStatus").textContent.includes("Thinking"), null, { timeout: 30000 }); await p.waitForTimeout(300); };
+await say("My furnace stopped working and it is freezing, -10 C outside");
+await p.screenshot({ path: "/tmp/cb-b.png" });
+await p.check("#vwConsent");
+for (const m of ["Alex Rivera", "skip phone"]) await say(m);
+await p.screenshot({ path: "/tmp/cb-c.png" });
+await p.goto(base + "/dashboard"); await p.waitForTimeout(1200); await p.screenshot({ path: "/tmp/cb-d.png" });
+await b.close();

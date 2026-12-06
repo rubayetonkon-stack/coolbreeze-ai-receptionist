@@ -1,0 +1,10 @@
+{
+  "name": "coolbreeze-ai-receptionist",
+  "version": "1.0.0",
+  "description": "CoolBreeze AI Receptionist: English voice and chat receptionist widget for a fictional HVAC company that answers FAQs and collects service request details (US, Canada, EU).",
+  "type": "module",
+  "private": true,
+  "main": "src/server.js",
+  "engines": { "node": ">=18.18" },
+  "scripts": { "start": "node src/server.js", "test": "node scripts/test.mjs" }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service Requests · CoolBreeze AI Receptionist demo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❄️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+body{background:#f1f5f9}.wrap{padding:26px 4vw}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:26px}.top p{margin:4px 0 0;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.kpi small{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.05em}.kpi b{display:block;font-size:30px;margin-top:4px}.kpi.red b{color:#b91c1c}
+.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card h3{margin:0;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;background:#f8fafc}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}tr.lead{cursor:pointer}tr.lead:hover,tr.lead.sel{background:#f0f9ff}tr.lead.em{box-shadow:inset 3px 0 0 #dc2626}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600;white-space:nowrap}.pill.new{background:#dcfce7;color:#166534}.pill.partial{background:#fef3c7;color:#92400e}
+.detail{padding:14px 16px;font-size:14px}.detail .sum{background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:13px;margin-bottom:12px}.kv span{color:var(--muted)}
+.tr{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow:auto}.tr .msg{font-size:12.5px;max-width:94%}
+.live{font-size:12px;color:#16a34a;font-weight:600}.live::before{content:"● "}.empty{padding:30px;color:var(--muted);text-align:center}
+.sub2{color:var(--muted);font-size:12px;display:block}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="demo-bar">Demo dashboard with fictional sample data. Requests appear here after a visitor agrees to share details with the AI receptionist. · <a href="/">← Back to the website</a></div>
+<header class="site"><div class="logo"><div class="tooth">❄️</div>CoolBreeze · Service Requests</div><nav><a href="/">Website</a><a class="cta" href="/">Try the receptionist</a></nav></header>
+<div class="wrap">
+  <div class="top"><div><h1>Service Requests</h1><p>Details collected by the AI receptionist, with a conversation summary and full transcript.</p></div><span class="live">Live · updates every 3 s</span></div>
+  <div class="kpis"><div class="kpi"><small>Total requests</small><b id="kTotal">0</b></div><div class="kpi red"><small>Emergencies</small><b id="kEm">0</b></div><div class="kpi"><small>Ready to schedule</small><b id="kDone">0</b></div><div class="kpi"><small>Consent on record</small><b id="kCons">0</b></div></div>
+  <div class="layout">
+    <div class="card"><h3>Incoming requests <span style="color:var(--muted);font-weight:500;font-size:12px">Click a row for the transcript</span></h3>
+      <table><thead><tr><th>Received</th><th>Customer</th><th>Service</th><th>Location</th><th>Urgency</th><th>Window</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="card"><h3>Request details</h3><div class="detail" id="detail"><div class="empty">Select a request to see the summary and transcript.</div></div></div>
+  </div>
+</div>
+<script>
+let data=[],sel=null;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ago=iso=>{const m=Math.round((Date.now()-new Date(iso))/60000);return m<1?"just now":m<60?m+" min ago":Math.round(m/60)+" h ago"};
+const urg=u=>`<span class="urg ${(u||"unknown").toLowerCase()}">${esc(u||"Unknown")}</span>`;
+function render(){
+  document.getElementById("kTotal").textContent=data.length;
+  document.getElementById("kEm").textContent=data.filter(l=>l.urgency==="Emergency").length;
+  document.getElementById("kDone").textContent=data.filter(l=>l.status==="Complete").length;
+  document.getElementById("kCons").textContent=data.filter(l=>l.consent).length;
+  const rows=document.getElementById("rows");
+  rows.innerHTML=data.length?data.map(l=>`<tr class="lead ${l.id===sel?"sel":""} ${l.urgency==="Emergency"?"em":""}" data-id="${l.id}"><td>${ago(l.updatedAt)}</td><td><b>${esc(l.name||"—")}</b><span class="sub2">${esc(l.phone||"")}</span></td><td>${esc(l.service||"—")}</td><td>${esc(l.postalCode||"—")}</td><td>${urg(l.urgency)}</td><td>${esc(l.window||"—")}</td><td><span class="pill ${l.status==="Complete"?"new":"partial"}">${esc(l.status)}</span></td></tr>`).join(""):`<tr><td colspan="7" class="empty">No requests yet.</td></tr>`;
+  rows.querySelectorAll("tr.lead").forEach(tr=>tr.onclick=()=>{sel=tr.dataset.id;render()});
+  const l=data.find(x=>x.id===sel)||null;const d=document.getElementById("detail");
+  if(!l){d.innerHTML='<div class="empty">Select a request to see the summary and transcript.</div>';return}
+  const kv=[["Customer",l.name],["Phone",l.phone],["Email",l.email],["Address",l.address],["ZIP / postal",l.postalCode],["Service",l.service],["Issue",l.problem],["System",l.system],["Urgency",l.urgency],["Window",l.window]].filter(x=>x[1]);
+  d.innerHTML=`<div class="sum"><b>Summary:</b> ${esc(l.summary||"—")}<br><small style="color:var(--muted)">Source: ${esc(l.source||"")} · consent given</small></div><div class="kv">${kv.map(([k,v])=>`<span>${k}</span><b style="font-weight:600">${esc(v)}</b>`).join("")}</div>`+
+   (l.transcript&&l.transcript.length?`<div class="tr">${l.transcript.map(m=>`<div class="msg ${m.role==="visitor"?"visitor":"agent"}">${esc(m.text)}</div>`).join("")}</div>`:'<div class="empty">Sample request (no transcript stored).</div>');
+}
+async function load(){try{const r=await fetch("/api/leads");const j=await r.json();data=j.leads||[];if(!sel&&data[0])sel=data[0].id;render()}catch{}}
+load();setInterval(load,3000);
+</script>
+</body></html>

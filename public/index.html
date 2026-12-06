@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoolBreeze Heating &amp; Air · AI Receptionist demo</title>
+<meta name="description" content="Demo: an AI voice receptionist widget on a fictional HVAC company website.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❄️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="demo-bar">Live demo of an <b>AI Receptionist</b> on a fictional HVAC website. Tap the mic in the corner and talk, or type. · <a href="/dashboard">Open the Service Requests dashboard →</a></div>
+<header class="site">
+  <div class="logo"><div class="tooth">❄️</div>CoolBreeze Heating &amp; Air</div>
+  <nav><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#area">Service area</a><a href="/dashboard">Requests dashboard</a><a class="cta" href="#" data-open-widget>Book service</a></nav>
+</header>
+<div class="hero">
+  <div>
+    <h1>Fast, honest <span>heating &amp; cooling</span> in Brookhaven Heights</h1>
+    <p>AC repair, furnace repair, tune-ups, new systems and duct cleaning. Our virtual receptionist answers your questions around the clock and gets your service request to our dispatchers.</p>
+    <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+      <button class="btn primary" data-open-widget>🎙️ Talk to our receptionist</button>
+      <a class="btn ghost" href="#pricing">See pricing</a>
+    </div>
+    <div class="badges"><span class="badge">⏱️ 24/7 emergency service</span><span class="badge">✅ Licensed &amp; insured</span><span class="badge">🛡️ 1-year labor warranty</span></div>
+  </div>
+  <div class="hero-card">
+    <h3>Opening hours</h3>
+    <ul class="hours"><li><span>Monday – Friday</span><b>7:00 AM – 7:00 PM</b></li><li><span>Saturday</span><b>8:00 AM – 4:00 PM</b></li><li><span>Sunday</span><b>Closed</b></li><li><span>Emergency service</span><b>24 / 7</b></li></ul>
+  </div>
+</div>
+<div class="emerg">🔥 Smell gas? Leave the building and call your gas company or your local emergency number (911 / 112) from outside.</div>
+<section id="services">
+  <h2>Our services</h2><p class="sub">Residential heating, cooling and air quality.</p>
+  <div class="grid">
+    <div class="svc"><div class="ic">❄️</div><h4>AC repair</h4><div class="price">from $149 + parts</div></div>
+    <div class="svc"><div class="ic">🔥</div><h4>Heating &amp; furnace repair</h4><div class="price">from $159 + parts</div></div>
+    <div class="svc"><div class="ic">🧰</div><h4>Maintenance tune-up</h4><div class="price">$129</div></div>
+    <div class="svc"><div class="ic">🏠</div><h4>New system installation</h4><div class="price">free estimate</div></div>
+    <div class="svc"><div class="ic">🌬️</div><h4>Duct cleaning</h4><div class="price">from $349</div></div>
+    <div class="svc"><div class="ic">🚨</div><h4>Emergency 24/7</h4><div class="price">$149 dispatch</div></div>
+    <div class="svc"><div class="ic">🌡️</div><h4>Thermostats &amp; smart controls</h4><div class="price">quote on site</div></div>
+    <div class="svc"><div class="ic">💧</div><h4>Humidifiers &amp; air filters</h4><div class="price">quote on site</div></div>
+  </div>
+</section>
+<section id="pricing">
+  <h2>Sample pricing</h2><p class="sub">Prices in USD. Final cost is confirmed after the technician's diagnosis.</p>
+  <table class="pricing"><tr><th>Service</th><th>Price</th></tr>
+    <tr><td>Diagnostic visit (waived if you go ahead with the repair)</td><td>$89</td></tr>
+    <tr><td>AC or furnace repair</td><td>from $149 + parts</td></tr>
+    <tr><td>Maintenance tune-up (one system / AC + furnace)</td><td>$129 / $219</td></tr>
+    <tr><td>Whole-home duct cleaning</td><td>from $349</td></tr>
+    <tr><td>New system installation</td><td>free estimate, from $5,500</td></tr>
+    <tr><td>After-hours emergency dispatch</td><td>$149</td></tr></table>
+</section>
+<section id="area">
+  <h2>Service area</h2><p class="sub">Brookhaven Heights and a 30-mile (50 km) radius, including Pinecrest, Lakeview and Oak Hollow. Technicians are licensed, insured and NATE-certified; we service all major brands.</p>
+</section>
+<footer>CoolBreeze Heating &amp; Air is a fictional business used to demonstrate an AI receptionist. All names, prices, locations and the phone number (555) 010-0142 are sample data. · <a href="/privacy">Privacy policy</a></footer>
+
+<div class="vw-launch" id="vwLaunch"><div class="vw-hint">Need service? Ask me 👋</div>
+  <button class="vw-fab" id="vwFab" aria-label="Open AI receptionist"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button></div>
+<div class="vw-panel" id="vwPanel" role="dialog" aria-label="AI receptionist">
+  <div class="vw-head"><div class="vw-ava">❄️</div><div class="vw-title"><b>Riley · AI Receptionist</b><small>CoolBreeze · Online</small></div>
+    <button class="vw-icon" id="vwMute" title="Voice replies on/off">🔊</button><button class="vw-icon" id="vwClose" title="Close">✕</button></div>
+  <div class="vw-body" id="vwBody"></div>
+  <div class="vw-alert" id="vwAlert">⚠️ Safety: if you smell gas, leave the building now and call your gas company or local emergency number (911 / 112).</div>
+  <div class="vw-cap" id="vwCap"><b>Details collected for our dispatcher</b><div class="row" id="vwCapRow"></div></div>
+  <div class="vw-suggest" id="vwSuggest"></div>
+  <div class="vw-consent"><label><input type="checkbox" id="vwConsent"><span>I agree to share my details so CoolBreeze can arrange my service.</span></label><small>🔒 We use your details only to arrange your service. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a></small></div>
+  <div class="vw-status" id="vwStatus"></div>
+  <div class="vw-foot">
+    <button class="vw-mic" id="vwMic" title="Tap and talk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button>
+    <input id="vwInput" placeholder="Or type your question…" autocomplete="off" maxlength="500">
+    <button class="vw-send" id="vwSend" title="Send">➤</button>
+  </div>
+</div>
+<script src="/widget.js"></script>
+</body></html>
