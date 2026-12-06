@@ -146,7 +146,7 @@ function urgencyFrom(t, isQ) {
 
 function cleanProblem(text) {
   const sents = text.trim().split(/(?<=[.?!])\s+/).filter((x) => !/\b(book|schedule|appointment|can you|could you|can i|could i|please send)\b/i.test(x));
-  return (sents.join(" ") || text).trim().replace(/[, ]*(and |but )?(i|we) (want|need|would like|'d like|wanna) to (book|schedule|make)[^.?!]*/i, "").replace(/[, ]*(can|could|would) you (please )?(send|come|help)[^.?!]*$/i, "").replace(/[, ]*please (send|help)[^.?!]*$/i, "").replace(/^(hi|hello|hey)[,!. ]+/i, "").replace(/[.]+$/, "").replace(/^./, (c) => c.toUpperCase()).slice(0, 140);
+  return (sents.join(" ") || text).trim().replace(/[, ]*(and |but )?(i|we) (want|need|would like|'d like|wanna) to (book|schedule|make)[^.?!]*/i, "").replace(/[, ]*(can|could|would) you (please )?(send|come|help)[^.?!]*[.?!]*$/i, "").replace(/[, ]*please (send|help)[^.?!]*[.?!]*$/i, "").replace(/^(hi|hello|hey)[,!. ]+/i, "").replace(/[.]+$/, "").replace(/^./, (c) => c.toUpperCase()).slice(0, 140);
 }
 
 function cleanWindow(text) {
