@@ -12,7 +12,7 @@ const MASK = () => {
   const re = /\+?\(?\d[\d\s().-]{6,}\d/g;
   const mask = (m) => { const d = m.replace(/\D/g, ""); if (d.length < 7 || d.length > 15) return m; let c = 0, out = ""; for (let i = m.length - 1; i >= 0; i--) { if (/\d/.test(m[i]) && c < 4) { out = "•" + out; c++; } else out = m[i] + out; } return out; };
   let busy = false;
-  const run = () => { if (busy) return; busy = true; const w = document.createTreeWalker(document.body || document, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (n.nodeValue && re.test(n.nodeValue)) { re.lastIndex = 0; n.nodeValue = n.nodeValue.replace(re, mask); } re.lastIndex = 0; } busy = false; };
+  const run = () => { if (busy) return; busy = true; const w = document.createTreeWalker(document.body || document, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (n.nodeValue && re.test(n.nodeValue)) { re.lastIndex = 0; const nv = n.nodeValue.replace(re, mask); if (nv !== n.nodeValue) n.nodeValue = nv; } re.lastIndex = 0; } busy = false; };
   new MutationObserver(run).observe(document, { childList: true, subtree: true, characterData: true });
   document.addEventListener("DOMContentLoaded", run); setInterval(run, 400);
 };
@@ -36,7 +36,7 @@ async function seedExtra() { // a few real requests through the API, with consen
 if (MODE === "shots") {
   await seedExtra();
   const ctx = await newCtx(); const p = await ctx.newPage();
-  await p.goto(BASE + "/"); await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await p.reload(); await sleep(1500);
+  await p.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: 60000 }); await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await p.reload(); await sleep(1500);
   await p.screenshot({ path: `${IMG}/coolbreeze-1-website-and-voice-widget.png` });
   await p.click("#vwFab"); await sleep(600);
   await voice(p, "My furnace stopped working and it's freezing outside, can you send someone?", 55);
@@ -49,28 +49,28 @@ if (MODE === "shots") {
   await typed(p, "As soon as possible tonight", 5);
   await sleep(500);
   await p.screenshot({ path: `${IMG}/coolbreeze-2-conversation-and-service-request.png` });
-  await p.goto(BASE + "/dashboard"); await sleep(1800);
+  await p.goto(BASE + "/dashboard", { waitUntil: "domcontentloaded", timeout: 60000 }); await sleep(1800);
   await p.screenshot({ path: `${IMG}/coolbreeze-3-service-requests-dashboard.png` });
   await ctx.close();
 } else {
   fs.mkdirSync("/tmp/cb-video", { recursive: true });
   const ctx = await newCtx({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: "/tmp/cb-video", size: { width: 1280, height: 720 } } });
   const p = await ctx.newPage();
-  await p.goto(BASE + "/"); await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await p.reload(); await sleep(3000);
+  await p.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: 60000 }); await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await p.reload(); await sleep(3000);
   await p.mouse.wheel(0, 480); await sleep(1600); await p.mouse.wheel(0, -480); await sleep(900);
   await p.hover("#vwFab"); await sleep(400); await p.click("#vwFab"); await sleep(1800);
-  await voice(p, "What's your diagnostic fee?", 150);
-  await voice(p, "My furnace stopped working and it's freezing outside", 150);
-  await voice(p, "Yes, that's fine", 150);
-  await voice(p, "Alex Rivera", 150);
-  await voice(p, "+1 613 555 0177", 150);
+  await voice(p, "What's your diagnostic fee?", 175);
+  await voice(p, "My furnace stopped working and it's freezing outside", 175);
+  await voice(p, "Yes, that's fine", 175);
+  await voice(p, "Alex Rivera", 175);
+  await voice(p, "+1 613 555 0177", 175);
   await typed(p, "skip", 15);
   await typed(p, "58 Cedar Avenue, Pinecrest, K2P 1A4", 8);
-  await voice(p, "Gas furnace, about 12 years old", 150);
-  await voice(p, "As soon as possible tonight", 150);
+  await voice(p, "Gas furnace, about 12 years old", 175);
+  await voice(p, "As soon as possible tonight", 175);
   await sleep(2200);
-  await p.goto(BASE + "/dashboard"); await sleep(2800);
-  await p.click("tr.lead >> nth=0").catch(() => {}); await sleep(3500);
+  await p.goto(BASE + "/dashboard", { waitUntil: "domcontentloaded", timeout: 60000 }); await sleep(3200);
+  await p.click("tr.lead >> nth=0").catch(() => {}); await sleep(5500);
   const v = p.video(); await ctx.close(); fs.copyFileSync(await v.path(), "/tmp/cb-video/raw.webm");
 }
 await b.close();

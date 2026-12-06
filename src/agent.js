@@ -91,11 +91,11 @@ export function cleanLead(l) {
 
 // ---------------- Rule-based fallback (no API key needed) ----------------
 const SERVICE_WORDS = [
-  [/\b(ac|a\/c|air ?con(ditioner|ditioning)?|cooling|cool air|warm air|not cold|compressor)\b/i, "AC repair"],
-  [/furnace|heat(er|ing)?\b|boiler|heat pump|no heat|thermostat/i, "Heating / furnace repair"],
   [/tune.?up|maintenance|service plan|annual|inspection|check.?up/i, "Maintenance tune-up"],
   [/install|replace(ment)?|new (system|unit|ac|furnace|hvac)|upgrade/i, "New system installation"],
   [/duct|vent cleaning/i, "Duct cleaning"],
+  [/\b(ac|a\/c|air ?con(ditioner|ditioning)?|cooling|cool air|warm air|not cold|compressor)\b/i, "AC repair"],
+  [/furnace|heat(er|ing)?\b|boiler|heat pump|no heat|thermostat/i, "Heating / furnace repair"],
   [/emergency/i, "Emergency service"],
 ];
 const SLOTS = ["name", "phone", "email", "address", "postalCode", "service", "problem", "system", "urgency", "window"];
