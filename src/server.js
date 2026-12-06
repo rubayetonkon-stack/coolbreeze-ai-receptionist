@@ -57,11 +57,10 @@ export const server = http.createServer(async (req, res) => {
       const sid = String(body.sessionId || "").slice(0, 64) || randomUUID();
       let session = sessions.get(sid);
       if (!session) { session = { id: sid, messages: [], lead: {}, st: {}, consent: false, askedFor: null }; sessions.set(sid, session); }
-      if (typeof body.consent === "boolean") {
-        if (session.consent && !body.consent) { leads.delete(sid); session.lead = {}; session.st = {}; session.askedFor = null; } // consent withdrawn: erase
-        const granted = body.consent && !session.consent;
-        session.consent = body.consent;
-        if (granted && session.askedFor === "consent") session.askedFor = "name"; // consent given via the checkbox; take the next answer as the name
+      if (body.withdraw === true && session.consent) { leads.delete(sid); session.lead = {}; session.st = {}; session.consent = false; session.askedFor = null; } // consent withdrawn: erase this chat's request
+      else if (body.consent === true && !session.consent) {
+        session.consent = true;
+        if (session.askedFor === "consent") session.askedFor = "name"; // consent given via the checkbox; take the next answer as the name
       }
       const out = await respond(session, text);
       session.messages.push({ role: "visitor", text }, { role: "agent", text: out.reply });

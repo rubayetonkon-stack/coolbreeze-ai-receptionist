@@ -43,7 +43,7 @@
     $("vwSuggest").innerHTML = ""; bubble("visitor", text, via === "voice" ? "🎙️ voice" : "⌨️ typed");
     state.busy = true; status("Thinking…", true);
     try {
-      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, sessionId: state.sid, consent: $("vwConsent").checked }) });
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, sessionId: state.sid, consent: $("vwConsent").checked || undefined }) });
       const j = await r.json(); if (!r.ok) throw new Error(j.error || "Error");
       state.sid = j.sessionId; sessionStorage.setItem("cb_sid", j.sessionId);
       if (j.consent && !$("vwConsent").checked) $("vwConsent").checked = true;
@@ -68,6 +68,6 @@
   $("vwMute").onclick = () => { state.muted = !state.muted; $("vwMute").textContent = state.muted ? "🔇" : "🔊"; if (state.muted && synth) synth.cancel(); };
   $("vwSend").onclick = () => { const v = $("vwInput").value; $("vwInput").value = ""; send(v, "typed"); };
   $("vwInput").addEventListener("keydown", (e) => { if (e.key === "Enter") $("vwSend").click(); });
-  $("vwConsent").addEventListener("change", () => { if (!$("vwConsent").checked && state.sid) { fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: "I withdraw my consent.", sessionId: state.sid, consent: false }) }).then((r) => r.json()).then((j) => { bubble("agent", "Understood. I've removed the details collected in this chat. You can call us instead, or tick the box again whenever you're ready."); renderCaptured({}); }).catch(() => {}); } });
+  $("vwConsent").addEventListener("change", () => { if (!$("vwConsent").checked && state.sid) { fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: "I withdraw my consent.", sessionId: state.sid, withdraw: true }) }).then((r) => r.json()).then((j) => { bubble("agent", "Understood. I've removed the details collected in this chat. You can call us instead, or tick the box again whenever you're ready."); renderCaptured({}); }).catch(() => {}); } });
   window.__vw = { open, send };
 })();
